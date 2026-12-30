@@ -31,6 +31,8 @@ return {
             ]]--
 
             filesystem = {
+                group_empty_dirs = true,
+                scan_mode = "deep",
                 window = {
                     position = "left",
                     width = 24,
