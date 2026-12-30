@@ -10,7 +10,13 @@ return {
         -- OPTIONAL:
         --   `nvim-notify` is only needed, if you want to use the notification view.
         --   If not available, we use `mini` as the fallback
-        "rcarriga/nvim-notify",
+        {
+            "rcarriga/nvim-notify",
+            opts = {
+                background_colour = "#1e1e2e",
+                stages = "static",
+            },
+        },
     },
     config = function()
         require("noice").setup({
@@ -45,7 +51,11 @@ return {
                         padding = { 0, 1}
                     },
                     win_options = {
-                        winhighlight = "Normal:Normal,FloatBorder:FloatBorder"
+                        winblend = 15,
+                        winhighlight = {
+                            Normal = "Normal",
+                            FloatBorder = "FloatBorder",
+                        }
                     }
                 }
             },
